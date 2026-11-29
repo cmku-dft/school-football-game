@@ -1,0 +1,13 @@
+{
+  "name": "school-football-tools",
+  "private": true,
+  "description": "Offline render, balance simulation and functional tests for index.html",
+  "scripts": {
+    "test": "node test-moves.js && node test-stars-shop.js && node test-team-coins.js",
+    "sim": "node balance-sim.js ../index.html 6 1 && node balance-sim.js ../index.html 6 0.6"
+  },
+  "dependencies": {
+    "@fontsource/mitr": "^5.0.0",
+    "@napi-rs/canvas": "^1.2.0"
+  }
+}
