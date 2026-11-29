@@ -11,7 +11,7 @@ global.window={innerWidth:1024,innerHeight:704,devicePixelRatio:1,addEventListen
 global.document={getElementById:mk,createElement:mk,addEventListener(){},documentElement:{}};
 global.performance={now:()=>0};global.requestAnimationFrame=()=>{};
 new Function('window','document','localStorage',js)(window,document,localStorage);
-const g=window.__game,G=g.G;g.opt.sw=false;
+const g=window.__game,G=g.G;g.opt.sw=false;if(process.argv[6]==='6') g.setSize(6);
 const rows=[];
 for(let st=0;st<13;st++){
   let gf=0,ga=0,w=0,d=0;
@@ -23,7 +23,7 @@ for(let st=0;st<13;st++){
       // skill<1: bot reacts late and aims sloppily, like a child
       if(i%Math.max(1,Math.round(45*(1-skill)))===0){tx=b.x+(skill<1?(Math.random()-0.5)*50:0);ty=b.y+(skill<1?(Math.random()-0.5)*50:0);}
       if(b.owner===h){
-        const dx=1000-h.x,dy=300-h.y,dd=Math.hypot(dx,dy);g.joy.id=1;g.joy.x=dx/dd;g.joy.y=dy/dd;
+        const dx=g.FW-h.x,dy=g.MIDY-h.y,dd=Math.hypot(dx,dy);g.joy.id=1;g.joy.x=dx/dd;g.joy.y=dy/dd;
         g.setRun(false);
         if(dd<300&&!h.charging)g.pressShoot();
         if(h.charging&&h.charge>=(skill>=1?1:0.45))g.releaseShoot();

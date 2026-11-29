@@ -1,6 +1,6 @@
 # After-School Kickers / แข้งน้อยหลังเลิกเรียน
 
-A small 4-a-side schoolyard football game for touch screens. It runs in Safari on an iPad (tested target: iPad 6) and in any desktop browser.
+A small 4-a-side or 6-a-side schoolyard football game for touch screens. It runs in Safari on an iPad (tested target: iPad 6) and in any desktop browser.
 
 เกมเตะบอล 4 ต่อ 4 ที่สนามโรงเรียน เล่นบนจอสัมผัสผ่าน Safari บน iPad หรือเบราว์เซอร์บนคอมก็ได้
 
@@ -76,7 +76,9 @@ The language button in the top-right corner of the title screen switches between
 
 - **Recruit captains.** Earn all three stars against a class and its captain joins your squad. On the Team screen you choose who plays defender and midfielder. Recruited captains keep their move: as teammates they use it on their own, and when you control one, shooters (Rocket, Banana) fire it with a full special meter while the others give a passive bonus (faster sprint, quicker dodge, knocking rivals over while sprinting).
 - **Coins.** Every match pays coins for goals, passes, tackles, dodges and winning. Coins can be earned again and again, unlike stars.
-- **Special shots.** Coins buy Zigzag, Split and Smash shots; one is in use at a time in place of the default Fire or Curve shot.
+- **Special shots.** Coins buy Zigzag, Split, Smash and Meteor shots; one is in use at a time in place of the default Fire or Curve shot. Smash throws outfield rivals aside; Meteor flies over everyone and drops in.
+- **Chip shot.** A coin-bought skill that is always available: the Lob button (C on a keyboard) chips the ball over rivals.
+- **Team size.** The button left of Kick off switches between 4-a-side and 6-a-side. 6-a-side uses a larger pitch (1160×680 instead of 1000×600) and four team slots.
 - **Training.** Coins raise your main player's speed, stamina and shot power, three levels each.
 
 ## Technical notes

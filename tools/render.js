@@ -15,7 +15,7 @@ global.window={innerWidth:W,innerHeight:H,devicePixelRatio:2,addEventListener:no
 global.document={getElementById:()=>main,createElement:()=>createCanvas(10,10),addEventListener:noop,documentElement:{}};
 global.performance={now:()=>0};global.requestAnimationFrame=noop;
 new Function('window','document','localStorage',js)(window,document,localStorage);
-const g=window.__game,G=g.G;
+const g=window.__game,G=g.G;if(process.argv[12]==='6') g.setSize(6);
 const snap=n=>{g.draw();fs.writeFileSync(out+'-'+n+'.png',main.toBuffer('image/png'));};
 let t0=Date.now(),drawMs=0,draws=0;
 if(process.argv[8]) g.setMode(process.argv[8]);snap('title');
@@ -29,7 +29,7 @@ for(let i=0;i<60*400;i++){
   const h=g.hero,b=g.ball;
   if(G.state==='end'){ if(!shots.end&&G.endT>1){snap('end');shots.end=true;break;} g.update(1/60); continue; }
   if(b.owner===h){
-    const dx=1000-h.x,dy=300-h.y,d=Math.hypot(dx,dy);g.joy.id=1;g.joy.x=dx/d;g.joy.y=dy/d;
+    const dx=g.FW-h.x,dy=g.MIDY-h.y,d=Math.hypot(dx,dy);g.joy.id=1;g.joy.x=dx/d;g.joy.y=dy/d;
     if(d<300&&!h.charging)g.pressShoot();
     if(h.charging&&h.charge>0.6&&!shots.charge){snap('charge');shots.charge=true;}
     if(h.charging&&h.charge>=1)g.releaseShoot();
