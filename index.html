@@ -98,7 +98,7 @@ th:{title:'แข้งน้อยหลังเลิกเรียน',sub:
   lockMate:'เก็บ 3 ดาวที่ ',inTeam:'ลงสนามอยู่',noSp:'เพื่อนคู่ใจ',joined:' ขอเข้าทีม! ไปจัดทีมได้เลย',
   mp_dash:'วิ่งเร็วพิเศษ เหนื่อยช้า',mp_spin:'หมุนตัวหลบได้ถี่ขึ้น',mp_bull:'วิ่งเร็วชนคู่แข่งกระเด็น',mp_rocket:'พลังเต็มยิงลูกจรวดได้',mp_curve:'พลังเต็มยิงลูกโค้งได้',
   sp_k_fire:'ลูกไฟ!',sp_k_curve:'ลูกโค้ง!',sp_k_zigzag:'ลูกซิกแซก!',sp_k_split:'ลูกแยกร่าง!',sp_k_smash:'ลูกทะลวง!',sp_k_rocket:'ลูกจรวด!',sp_k_meteor:'ลูกดาวตก!',d_meteor:'ลอยข้ามหัวทุกคนแล้วดิ่งลงประตู',
-  sk_lob:'ลูกโด่ง (ชิพ)',skd_lob:'กดปุ่มโด่ง งัดบอลข้ามหัวคู่แข่ง',lob:'โด่ง',lobSay:'โด่ง!',hintLob:' · C โด่ง',sizeOpt:['ทีม 4 คน','ทีม 6 คน'],
+  sk_lob:'ลูกโด่ง (ชิพ)',skd_lob:'กดปุ่มโด่ง งัดบอลข้ามหัวคู่แข่ง',lob:'โด่ง',lobSay:'โด่ง!',hintLob:' · C โด่ง',sizeOpt:['ทีม 4 คน','ทีม 6 คน'],musAuto:'เพลง: ตามนัดแข่ง',musOff:'เพลง: ปิด',musN:'เพลง ',musNames:['หลังเลิกเรียน','แดดยามเย็น','ส่งสั้นต่อบอล','รุ่นพี่มาแล้ว','ใต้แสงไฟ'],
   d_fire:'ท่าประจำตัวเหวิน ตรงและแรง',d_curve:'ท่าประจำตัวเหมย โค้งอ้อมผู้รักษาประตู',d_zigzag:'บอลส่ายซ้ายขวา เดาทางยาก',d_split:'บอลปลอมสองลูกหลอกผู้รักษาประตู',d_smash:'ชนคู่แข่งกระเด็น ผู้รักษาประตูก็ล้ม',
   tabCos:'ของแต่งตัว (ใช้ดาว)',tabTrain:'ท่าไม้ตายและฝึกซ้อม (ใช้เหรียญ)',rowSp:'ท่าไม้ตาย เลือกใช้ได้ทีละท่า',rowUp:'ท่าเสริม (ใช้ได้ตลอด) และฝึกซ้อมตัวเอก',
   u_spd:'ความเร็ว',ud_spd:'วิ่งเร็วขึ้นขั้นละ 4%',u_stam:'ความอึด',ud_stam:'วิ่งเร็วได้นานขึ้น',u_shot:'พลังยิง',ud_shot:'ยิงแรงขึ้นและชาร์จไวขึ้น',max:'เต็มแล้ว',
@@ -141,7 +141,7 @@ en:{title:'After-School Kickers',sub:'Play football with your friends and beat e
   lockMate:'3 stars at ',inTeam:'In the team',noSp:'Trusty friend',joined:' wants to join your team! Go to Team',
   mp_dash:'Sprints faster, tires slower',mp_spin:'Can dodge more often',mp_bull:'Sprinting knocks rivals over',mp_rocket:'Full meter: Rocket Shot',mp_curve:'Full meter: Banana Shot',
   sp_k_fire:'Fire Shot!',sp_k_curve:'Curve Shot!',sp_k_zigzag:'Zigzag Shot!',sp_k_split:'Split Shot!',sp_k_smash:'Smash Shot!',sp_k_rocket:'Rocket Shot!',sp_k_meteor:'Meteor Shot!',d_meteor:'Soars over everyone, then drops in',
-  sk_lob:'Chip shot',skd_lob:'Lob button: chip it over rivals',lob:'Lob',lobSay:'Chip!',hintLob:' · C lob',sizeOpt:['4-a-side','6-a-side'],
+  sk_lob:'Chip shot',skd_lob:'Lob button: chip it over rivals',lob:'Lob',lobSay:'Chip!',hintLob:' · C lob',sizeOpt:['4-a-side','6-a-side'],musAuto:'Music: by match',musOff:'Music: off',musN:'Music ',musNames:['After School','Sunny Evening','Short Passes','Big Kids','Under the Lights'],
   d_fire:"Wen's own move: straight and fast",d_curve:"Mei's own move: bends past the keeper",d_zigzag:'Weaves left and right, hard to read',d_split:'Two fake balls fool the keeper',d_smash:'Sends rivals flying, keeper too',
   tabCos:'Looks (stars)',tabTrain:'Specials and training (coins)',rowSp:'Special shot: one in use at a time',rowUp:'Extra move (always on) and training for your main player',
   u_spd:'Speed',ud_spd:'Run 4% faster per level',u_stam:'Stamina',ud_stam:'Sprint for longer',u_shot:'Shot power',ud_shot:'Harder shots, faster charge',max:'Maxed',
@@ -272,6 +272,88 @@ var sfx={
   fire:function(){noise(0.5,0.35,700,0,0.6);tone(120,600,0.3,'sawtooth',0.12);}
 };
 
+/* ---------- ดนตรีประกอบ (สังเคราะห์สด ไม่มีไฟล์เสียง) ---------- */
+var MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10],DOR=[0,2,3,5,7,9,10];
+// mel: หนึ่งตัวอักษร = โน้ตเขบ็ต 1 ชั้น (0-9,a,b,c = ขั้นของสเกล, - = ลากเสียง, . = หยุด) · b/a/k/s/h: 16 ช่องต่อห้อง
+var TRACKS=[
+ {bpm:104,root:72,sc:MAJ,prog:[0,5,3,4],lead:'triangle',lv:0.13,bw:'triangle',bv:0.13,
+  mel:['4-2-4-7-','7-5-7-9-','8-7-5-3-','4-6-8---','9-7-4-7-','9-7-5---','5-7-8-7-','8---4-..'],
+  b:'0.......4.......',a:'..0.2.4.2.0.2.4.',k:'x.......x.......',s:'................',h:'....x.......x...'},
+ {bpm:132,root:67,sc:MAJ,prog:[0,0,3,4,0,5,3,4],lead:'square',lv:0.055,bw:'triangle',bv:0.15,
+  mel:['02.4.2.4','5-4.2-..','7.57.5.7','8-4.4-..','02.4.2.4','9-7.5-..','7.5.4.5.','8-6.4-..'],
+  b:'0.7.0.7.0.7.0.7.',a:'................',k:'x.......x.......',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.'},
+ {bpm:116,root:62,sc:DOR,prog:[0,0,3,0,0,0,3,4],lead:'square',lv:0.05,bw:'triangle',bv:0.16,
+  mel:['.0.2.4-2','0-..6-4-','.3.5.7-5','4-2-0-..','.0.2.4-7','9-7-6-4-','.7.5.3-5','4-6-8-..'],
+  b:'0..0..7.0..4..7.',a:'....4.......2...',k:'x.....x.x.......',s:'....x.......x...',h:'..x...x...x...xx'},
+ {bpm:138,root:69,sc:MIN,prog:[0,0,5,6,0,0,3,4],lead:'square',lv:0.05,bw:'sawtooth',bv:0.075,
+  mel:['0-0.2-4-','4-2.0-..','5-5.7-9-','8-6.8-..','7-7.9-b-','b-9.7-..','a-7.5-3-','4-6.8-8.'],
+  b:'0.0.0.0.0.0.0.0.',a:'................',k:'x...x...x...x...',s:'....x.......x...',h:'..x...x...x...x.'},
+ {bpm:148,root:64,sc:MIN,prog:[0,5,2,6,0,5,3,4],lead:'square',lv:0.055,bw:'sawtooth',bv:0.07,
+  mel:['0-4-7---','9-7-5---','4-6-9---','8-a-8-6-','7-9-b---','c-b-9-7-','a-9-7-5-','6-8-b-b.'],
+  b:'0.00.00.0.00.07.',a:'0.4.7.4.0.4.7.4.',k:'x.......x.x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.'}
+];
+var MUS={sel:'auto',cur:-1,bus:null,step:0,next:0,n:0};
+try{var ms=window.localStorage&&localStorage.getItem('kickers_mus');if(ms==='off'||(ms&&TRACKS[+ms])) MUS.sel=ms;}catch(e){}
+function musBtn(){var w=204*U;return {x:W-w-14*U,y:66*U,w:w,h:40*U};}
+function musLabel(){return MUS.sel==='auto'?tr('musAuto'):(MUS.sel==='off'?tr('musOff'):tr('musN')+(+MUS.sel+1)+' '+tr('musNames')[+MUS.sel]);}
+function musCycle(){
+  var o=['auto','0','1','2','3','4','off'];MUS.sel=o[(o.indexOf(MUS.sel)+1)%o.length];
+  try{localStorage.setItem('kickers_mus',MUS.sel);}catch(e){}
+}
+function musWant(){
+  if(MUS.sel==='off'||G.paused) return -1;
+  if(MUS.sel!=='auto') return +MUS.sel;
+  if(G.state==='play'||G.state==='goal'||G.state==='intro'){var gr=TEAMS[G.stage].grade;return G.stage===TEAMS.length-1?4:(gr===4?1:(gr===5?2:3));}
+  return 0;
+}
+function musPitch(T,d,oct){return 440*Math.pow(2,(T.root+T.sc[d%7]+12*Math.floor(d/7)+12*oct-69)/12);}
+function musNote(t,f,dur,type,vol){
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+  o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+0.03);MUS.n++;
+}
+function musDrum(t,kind){
+  if(kind==='k'){
+    var o=AC.createOscillator(),g=AC.createGain();o.type='sine';
+    o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.11);
+    g.gain.setValueAtTime(0.3,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.14);
+    o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+0.17);MUS.n++;return;
+  }
+  if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;}
+  var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g2=AC.createGain(),sn=kind==='s',len=sn?0.11:0.035;
+  s.buffer=noiseBuf;f.type=sn?'bandpass':'highpass';f.frequency.value=sn?1900:7000;
+  g2.gain.setValueAtTime(sn?0.12:0.045,t);g2.gain.exponentialRampToValueAtTime(0.001,t+len);
+  s.connect(f);f.connect(g2);g2.connect(MUS.bus);s.start(t,Math.random());s.stop(t+len+0.02);MUS.n++;
+}
+function musStep(T,st,t,sd){
+  var bar=Math.floor(st/16),i=st%16,ch=T.prog[bar%T.prog.length],c,bo=T.root<=67?-1:-2;
+  if(T.k[i]==='x') musDrum(t,'k');
+  if(T.s[i]==='x') musDrum(t,'s');
+  if(T.h[i]==='x') musDrum(t,'h');
+  c=T.b[i];if(c!=='.') musNote(t,musPitch(T,ch+parseInt(c,36),bo),sd*1.9,T.bw,T.bv);
+  c=T.a[i];if(c!=='.') musNote(t,musPitch(T,ch+parseInt(c,36),bo+1),sd*1.6,'sine',0.05);
+  if(i%2===0){
+    var m=T.mel[bar%T.mel.length],j=i/2;c=m[j];
+    if(c!=='.'&&c!=='-'){var n=1;while(j+n<8&&m[j+n]==='-') n++;musNote(t,musPitch(T,parseInt(c,36),0),sd*2*n*0.94,T.lead,T.lv);}
+  }
+}
+function musicTick(){
+  if(!AC||AC.state!=='running') return;
+  try{
+    var w=musWant(),now=AC.currentTime;
+    if(w!==MUS.cur){
+      if(MUS.bus){var ob=MUS.bus;ob.gain.setTargetAtTime(0.0001,now,0.04);setTimeout(function(){try{ob.disconnect();}catch(e){}},600);MUS.bus=null;}
+      MUS.cur=w;
+      if(w>=0){MUS.bus=AC.createGain();MUS.bus.gain.value=0.55;MUS.bus.connect(AC.destination);MUS.step=0;MUS.next=now+0.1;}
+    }
+    if(w<0) return;
+    var T=TRACKS[w],sd=60/(T.bpm*(G.golden&&G.state==='play'?1.12:1))/4,guard=0;
+    if(MUS.next<now) MUS.next=now+0.05;
+    while(MUS.next<now+0.25&&guard++<16){musStep(T,MUS.step,MUS.next,sd);MUS.step=(MUS.step+1)%(T.mel.length*16);MUS.next+=sd;}
+  }catch(e){}
+}
+
 /* ---------- สร้างทีม ---------- */
 function mkPlayer(team,ri,idx,raw){
   var role=ROLES[ri],h=(NP===6?HOME6:HOME4)[ri];
@@ -377,7 +459,8 @@ function menuTap(x,y){
   if(G.state==='title'){
     if(typeof x!=='number'){startMatch();return;}
     var L=titleLayout();
-    if(hit(L.cards[0],x,y)){setChar('wen');sfx.pass();}
+    if(hit(musBtn(),x,y)){musCycle();sfx.pass();}
+    else if(hit(L.cards[0],x,y)){setChar('wen');sfx.pass();}
     else if(hit(L.cards[1],x,y)){setChar('mei');sfx.pass();}
     else if(hit(L.start,x,y)) startMatch();
     else if(hit(timeBtn(),x,y)){G.len=LENS[(LENS.indexOf(G.len)+1)%LENS.length];G.time=G.len;try{localStorage.setItem('kickers_len',String(G.len));}catch(e){}sfx.pass();}
@@ -1745,6 +1828,7 @@ function drawTitle(cx){
   stext(tr('match')+' '+(G.stage+1)+' / '+TEAMS.length+'  ·  '+tr('vs')+cls(G.stage),cx,S.y+S.h+24*U,19*U,'#fdfbf3',4*U);
   drawLadder(cx,S.y+S.h+50*U,SAVE.champ?99:SAVE.front,G.stage);
   pill(timeBtn(),'#3a2a1e',tr('len')+lenText(),18*U,'#ffd23f');
+  pill(musBtn(),MUS.sel==='off'?'#3a2a1e':'#1f6b4a','♪ '+musLabel(),15*U,'#fdfbf3');
   pill(sizeBtn(),NP===6?'#7a4fc0':'#3a2a1e',tr('sizeOpt')[NP===6?1:0],18*U,'#ffd23f');
   var bb=barBtns(),bf=Math.min(17*U,bb[0].w/13);
   pill(bb[0],'#2f5fa8',tr('mStages'),bf,'#fdfbf3');
@@ -2690,6 +2774,7 @@ function frame(ts){
     var n=0;
     while(acc>=STEP&&n<4){if(!G.paused) update(STEP);acc-=STEP;n++;}
     if(n===4) acc=0;
+    musicTick();
     draw();
   }catch(e){
     if(errN++<3&&window.__showErr) window.__showErr(String(e&&e.message||e)+(e&&e.line?' (line '+e.line+')':''));
@@ -2702,7 +2787,7 @@ buildTeams();loadStage();loadSave();
 try{var lv=parseInt(localStorage.getItem('kickers_len'),10);if(LENS.indexOf(lv)>=0) G.len=lv;}catch(e){}
 mkBall();initCrowd();resize();setLang(LANG);setupMatch();G.state='title';G.freeze=0;
 if(document.fonts&&document.fonts.load){try{document.fonts.load('600 20px Mitr','แข้ง').then(function(){if(W>1&&cv.width>1) buildBg();},function(){});}catch(e){}}
-window.__game={G:G,update:update,draw:draw,start:menuTap,joy:joy,pressShoot:pressShoot,releaseShoot:releaseShoot,pressPass:pressPass,pressDodge:pressDodge,switchCtl:switchCtl,setRun:function(b){bRun.down=b;},save:SAVE,tap:menuTap,setEnv:function(e){G.env=e;applyEnv();},wallet:wallet,opt:OPT,setMode:function(m){MODE=m;},setStage:function(n,l){G.stage=n;G.losses=l||0;},setSize:setSize,pressLob:pressLob,get FW(){return FW;},get MIDY(){return MIDY;},get NP(){return NP;},
+window.__game={G:G,update:update,draw:draw,start:menuTap,joy:joy,pressShoot:pressShoot,releaseShoot:releaseShoot,pressPass:pressPass,pressDodge:pressDodge,switchCtl:switchCtl,setRun:function(b){bRun.down=b;},save:SAVE,tap:menuTap,setEnv:function(e){G.env=e;applyEnv();},wallet:wallet,opt:OPT,setMode:function(m){MODE=m;},setStage:function(n,l){G.stage=n;G.losses=l||0;},setSize:setSize,pressLob:pressLob,music:{tick:musicTick,state:MUS,tracks:TRACKS,want:musWant,cycle:musCycle,setAC:function(a){AC=a;}},get FW(){return FW;},get MIDY(){return MIDY;},get NP(){return NP;},
   get players(){return players;},
   get ball(){return ball;},get hero(){return hero;}};
 requestAnimationFrame(frame);

@@ -78,6 +78,7 @@ The language button in the top-right corner of the title screen switches between
 - **Coins.** Every match pays coins for goals, passes, tackles, dodges and winning. Coins can be earned again and again, unlike stars.
 - **Special shots.** Coins buy Zigzag, Split, Smash and Meteor shots; one is in use at a time in place of the default Fire or Curve shot. Smash throws outfield rivals aside; Meteor flies over everyone and drops in.
 - **Chip shot.** A coin-bought skill that is always available: the Lob button (C on a keyboard) chips the ball over rivals.
+- **Music.** Five looping tunes synthesized with Web Audio (no audio files): a menu theme, one per grade, and one for the final under the lights. The ♪ button on the title screen cycles by-match / tune 1–5 / off. Golden goal speeds the tune up.
 - **Team size.** The button left of Kick off switches between 4-a-side and 6-a-side. 6-a-side uses a larger pitch (1160×680 instead of 1000×600) and four team slots.
 - **Training.** Coins raise your main player's speed, stamina and shot power, three levels each.
 

@@ -20,6 +20,7 @@ npm test
 | `test-moves.js` | Dodge floors a tackler, special shots for Wen and Mei, switching player, sprint drains stamina, control follows a pass |
 | `test-stars-shop.js` | Buying and equipping with stars, refusal when short, match select, locked matches, match stats saved |
 | `test-team-coins.js` | Coin shop (specials, chip skill, training levels), team selection, every special shot, a recruited captain's move |
+| `test-music.js` | Music data is well formed, the scheduler runs against a stub AudioContext, each tune loops, the tune follows the match, pause and Off are silent. It cannot tell you how the music sounds |
 | `test-six-lob.js` | The 4/6-a-side button on the title screen, a full 6-a-side match, the chip shot and Meteor clearing a defender in the lane, Smash throwing a defender aside |
 
 Each prints an object of results. The named checks (for example `boughtBlue`, `switched`, `zigzag`) should be `true`. The per-shot detail fields (`curve`, `fire`, `zig`, `smash`, `decoys`) describe which kind of shot was fired, so `false` is normal there. They run the game logic against a stub canvas, so they do not catch drawing errors. The tap tests recompute button positions with the same formulas as the game: if a screen layout changes, update the formulas in the test too.
