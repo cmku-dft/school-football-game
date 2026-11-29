@@ -70,7 +70,7 @@ th:{title:'แข้งน้อยหลังเลิกเรียน',sub:
   goal:'โกลลล!!',goalSub:'ห้องเราได้ประตู',conceded:'โดนยิง…',concededSub:'ไม่เป็นไร เอาคืนเลย!',
   champ:'แชมป์โรงเรียน!',win:'ชนะแล้ว!',lose:'แพ้นิดเดียวเอง',champSub:'ชนะครบทุกชั้นแล้ว เก่งที่สุดในโรงเรียน',nextUp:'นัดต่อไปเจอรุ่นพี่ ',
   loseSub:'ลองใหม่ ส่งบอลให้เพื่อนบ่อยๆ แล้วยิงลูกไฟ',tapAgain:'แตะจอเพื่อเริ่มใหม่',tapNext:'แตะจอเพื่อแข่งนัดต่อไป',tapRematch:'แตะจอเพื่อแก้มือ',
-  rotate:'หมุนจอเป็นแนวนอนจะเล่นง่ายกว่า',school:'โรงเรียนแข้งน้อยวิทยา',rowsKb:[['W A S D','วิ่ง กด Shift ค้างเพื่อเร่ง (เหนื่อยได้)'],['คลิกซ้าย','ยิง เล็งด้วยเมาส์ ไม่มีบอลคือแย่ง (Space)'],['คลิกขวา','ส่ง ขอบอล หรือสลับตัว (K)'],['Q','หมุนตัวหลบตอนคู่แข่งเข้าแย่ง']],
+  rotate:'หมุนจอเป็นแนวนอนจะเล่นง่ายกว่า',school:'โรงเรียนสาธิตเกษตร',rowsKb:[['W A S D','วิ่ง กด Shift ค้างเพื่อเร่ง (เหนื่อยได้)'],['คลิกซ้าย','ยิง เล็งด้วยเมาส์ ไม่มีบอลคือแย่ง (Space)'],['คลิกขวา','ส่ง ขอบอล หรือสลับตัว (K)'],['Q','หมุนตัวหลบตอนคู่แข่งเข้าแย่ง']],
   hint:'WASD วิ่ง · Shift เร่ง · คลิกซ้าย/Space ยิง · คลิกขวา/K ส่ง · Q หลบ · P พัก',paused:'หยุดพัก',pausedSub:'กด P เพื่อเล่นต่อ',
   match:'นัดที่',ourCls:'ป.4/3',captain:'กัปตัน',special:'ท่าไม้ตาย',tapGo:'แตะเพื่อเริ่มแข่ง',
   st_speed:'วิ่งเร็วมาก แต่ยิงไม่ค่อยแม่น',st_pass:'ส่งบอลสั้นเก่ง ระวังลูกส่งทะลุ',st_big:'ตัวใหญ่ ชนแล้วเรากระเด็น ให้เลี้ยงอ้อมหรือส่งบอลหนี',
@@ -113,7 +113,7 @@ en:{title:'After-School Kickers',sub:'Play football with your friends and beat e
   goal:'GOAL!!',goalSub:'Our class scores',conceded:'They scored…',concededSub:'No worries, get it back!',
   champ:'School champions!',win:'You win!',lose:'So close!',champSub:'You beat every grade. Best in the school',nextUp:'Next up: ',
   loseSub:'Try again. Pass to your friends and use the fire shot',tapAgain:'Tap to play again',tapNext:'Tap for the next match',tapRematch:'Tap for a rematch',
-  rotate:'Turn the screen sideways for easier play',school:'KICKERS PRIMARY SCHOOL',rowsKb:[['W A S D','Run. Hold Shift to sprint (it tires you)'],['Left click','Shoot toward the pointer. No ball: tackle (Space)'],['Right click','Pass, call for the ball, or switch player (K)'],['Q','Spin dodge as they tackle']],
+  rotate:'Turn the screen sideways for easier play',school:'SATIT KASET SCHOOL',rowsKb:[['W A S D','Run. Hold Shift to sprint (it tires you)'],['Left click','Shoot toward the pointer. No ball: tackle (Space)'],['Right click','Pass, call for the ball, or switch player (K)'],['Q','Spin dodge as they tackle']],
   hint:'WASD run · Shift sprint · Left click/Space shoot · Right click/K pass · Q dodge · P pause',paused:'Paused',pausedSub:'Press P to continue',
   match:'Match',ourCls:'Class 4/3',captain:'Captain',special:'Special move',tapGo:'Tap to start the match',
   st_speed:'Very fast, but their shots are wild',st_pass:'Sharp short passers. Watch for the through ball',st_big:'Big kids. A bump sends you flying, so dribble around or pass',
@@ -1494,10 +1494,11 @@ function star(x,y,r,col){
 }
 function initCrowd(){
   crowd=[];
-  var cols=['#fdfbf3','#fdfbf3','#ff6a3d','#fdfbf3','#ffd23f','#fdfbf3','#ff8fb3'];
+  // ชุดนักเรียน: เสื้อขาว ชายกางเกงกรมท่า หญิงกระโปรงม่วง · บางคนใส่ชุดพละเสื้อม่วง
   for(var i=0;i<17;i++){
-    crowd.push({x:196+i*39+((i*17)%13),y:-20-((i*5)%9),skin:SKINS[i%SKINS.length],shirt:cols[i%cols.length],
-      ph:i*1.7,girl:i%3===1,flag:i%6===2,skirt:i%3===1?'#27407a':'#6b4a2b'});
+    var girl=i%3===1,pe=i%4===3;
+    crowd.push({x:196+i*39+((i*17)%13),y:-20-((i*5)%9),skin:SKINS[i%SKINS.length],shirt:pe?'#7a3fb0':'#fdfbf3',
+      ph:i*1.7,girl:girl,flag:i%6===2,skirt:pe?'#1f2a4d':(girl?'#6a3a9c':'#1f2a4d')});
   }
 }
 function drawCrowd(){
