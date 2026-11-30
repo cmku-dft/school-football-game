@@ -370,6 +370,7 @@ function mkPlayer(team,ri,idx,raw){
   if(role==='gk'){p.shirt='#ffd23f';p.speed=128;}
   if(team===0&&role==='fwd'){p.isHero=true;p.isStar=true;p.speed=168*(1+0.04*(SAVE.up.spd|0));p.skin='#f2c69a';applyCos(p,CHAR);}
   if(NP===6&&role==='def') p.lat=p.hy>MIDY?1:-1;
+  p.lag=rnd(0.16,0.38);p.tgT=rnd(0,0.3);p.tgx=p.hx;p.tgy=p.hy;p.tgs=0.85;p.runT=rnd(0,1.5);p.runK=0;p.runY=80;p.job='';p.mk=null;p.n2=false;
   if(raw) return p;
   if(team===1) dressOpp(p,ri); else if(SLOT[ri]>=0) dressMate(p,SAVE.team[SLOT[ri]]);
   return p;
@@ -834,15 +835,70 @@ function gkAI(p,dt){
 function fieldAI(p,dt,chaser,teamHas,oppHas){
   if(ball.passTo===p&&!ball.owner){moveTo(p,ball.x+ball.vx*0.15,ball.y+ball.vy*0.15,p.speed,dt);return;}
   var passMine=ball.passTo&&ball.passTo.team===p.team;
-  if(p.team===0&&oppHas&&p.role==='def'&&dist(p,ball)<150){moveTo(p,ball.x+ball.vx*0.2,ball.y+ball.vy*0.2,p.speed,dt);return;}
+  if(p.team===0&&oppHas&&p.role==='def'&&p.n2&&dist(p,ball)<150){moveTo(p,ball.x+ball.vx*0.2,ball.y+ball.vy*0.2,p.speed,dt);return;}
   if(chaser===p&&!teamHas&&!passMine){
     moveTo(p,ball.x+ball.vx*0.2,ball.y+ball.vy*0.2,p.speed,dt);return;
   }
-  var dir=p.team?-1:1,k=p.role==='def'?0.35:(p.role==='mid'?0.6:0.7);
-  var tx=p.hx+(ball.x-FW/2)*k+(teamHas?dir*75:0)+(oppHas?-dir*30:0)+Math.sin(G.t*0.7+p.idx)*14;
-  var ty=p.hy+(ball.y-MIDY)*0.25+Math.cos(G.t*0.5+p.idx*2)*14;
+  shape(p,dt);
+}
+/* ---------- รูปทีม: แต่ละคนมีหน้าที่ต่างกัน ไม่ขยับพร้อมกันเป็นแผง ---------- */
+// ตอนเสียบอล: คนใกล้สุดเข้าบีบ คนถัดมาถอยคุมหลัง ที่เหลือประกบตัวรุกที่อันตรายที่สุด
+function teamPlan(t){
+  var own=ball.owner,list=[],att=[],i,j,p,q,gx=t?FW:0;
+  for(i=t*NP;i<t*NP+NP;i++){p=players[i];p.job='';p.mk=null;p.n2=false;if(p.role!=='gk'&&!p.isHero&&p.stun<=0) list.push(p);}
+  if(!own||own.team===t||own.role==='gk'||!list.length) return;
+  list.sort(function(a,b){return dist(a,ball)-dist(b,ball);});
+  list[0].job='press';list[0].n2=true;
+  var cv=null;
+  if(list.length>1){list[1].n2=true;for(i=1;i<list.length;i++) if(list[i].role==='def'){cv=list[i];break;}
+    if(!cv) cv=list[1];cv.job='cover';}
+  for(i=(1-t)*NP;i<(1-t)*NP+NP;i++){q=players[i];if(q.role!=='gk'&&q!==own) att.push(q);}
+  att.sort(function(a,b){return Math.abs(a.x-gx)-Math.abs(b.x-gx);});
+  var free=[];for(i=1;i<list.length;i++) if(list[i]!==cv) free.push(list[i]);
+  for(i=0;i<att.length&&free.length;i++){
+    var bj=0,bd=1e9;
+    for(j=0;j<free.length;j++){var d=dist(free[j],att[i])-(free[j].role==='def'?60:0);if(d<bd){bd=d;bj=j;}}
+    free[bj].job='mark';free[bj].mk=att[i];att[i]=null;free.splice(bj,1);
+  }
+  if(list.length>1) for(i=0;i<att.length;i++) if(att[i]){
+    if(t===0&&Math.abs(att[i].x-gx)<Math.abs(ball.x-gx)-50){cv.job='mark';cv.mk=att[i];}
+    break;
+  }
+}
+function plan(p){
+  var own=ball.owner,dir=p.team?-1:1,gx=p.team?FW:0,ox=p.team?0:FW;
+  var teamHas=own&&own.team===p.team,oppHas=own&&own.team!==p.team&&own.role!=='gk';
+  var near=(p.hy-MIDY)*(ball.y-MIDY)>=0,k=p.role==='def'?0.35:(p.role==='mid'?0.6:0.7),s=0.85,ux,uy,d,i;
+  var tx=p.hx+(ball.x-FW/2)*k+(teamHas?dir*75:0)+(oppHas?-dir*30:0)+Math.sin(G.t*0.5+p.idx*2.1)*8;
+  var ty=p.hy+(ball.y-MIDY)*(near?0.34:0.14)+(near?0:(MIDY-p.hy)*0.22)+Math.cos(G.t*0.4+p.idx*1.7)*8;
+  if(teamHas&&own!==p&&own.role!=='gk'){
+    // ตอนทีมเราครองบอล: สุ่มเลือกวิ่งทีละแบบ 0 ยืนตำแหน่ง 1 เข้าไปรับสั้น 2 ฉีกริมเส้น 3 วิ่งทะลุหลังกองหลัง
+    if(p.runT<=0){
+      p.runT=rnd(1.3,2.8);var r=Math.random();
+      p.runK=p.role==='def'?(r<0.8?0:1):(p.role==='mid'?(r<0.2?0:(r<0.5?1:(r<0.75?2:3))):(r<0.1?0:(r<0.3?1:(r<0.45?2:3))));
+      if(p.team===1&&G.opp.style==='pass'&&p.role!=='def') p.runK=r<0.08?0:(r<0.55?1:(r<0.8?2:3));
+      p.runY=rnd(35,125);
+    }
+    var side=p.y>=own.y?1:-1;
+    if(p.runK===1){tx=own.x+dir*(p.role==='def'?-120:70);ty=own.y+side*125;s=0.95;}
+    else if(p.runK===2){tx=own.x+dir*110;ty=side>0?FH-65:65;s=0.95;}
+    else if(p.runK===3){tx=own.x+dir*190;ty=MIDY+side*p.runY;s=1;}
+    if(dir*(tx-(ox-dir*75))>0) tx=ox-dir*75;
+  }else if(oppHas&&(p.job==='cover'||(p.job==='mark'&&p.mk))){
+    var tight=p.team?clamp(0.25+0.6*G.opp.t,0,0.85):0.25,mx,my,cd=p.team?115:100;
+    if(p.job==='cover'){ux=gx-ball.x;uy=MIDY-ball.y;d=hyp(ux,uy)||1;mx=ball.x+ux/d*Math.min(cd,d*0.6);my=ball.y+uy/d*Math.min(cd,d*0.6);tight=p.team?0.55+0.37*G.opp.t:0.22;}
+    else{var q=p.mk,bx=ball.x-q.x,by=ball.y-q.y,bd=hyp(bx,by)||1;ux=gx-q.x;uy=MIDY-q.y;d=hyp(ux,uy)||1;mx=q.x+ux/d*28+bx/bd*14;my=q.y+uy/d*28+by/bd*14;}
+    tx+=(mx-tx)*tight;ty+=(my-ty)*tight;s=0.95;
+  }
   if(p.role==='def'){ if(p.team===0) tx=Math.min(tx,FW*0.6); else tx=Math.max(tx,FW*0.4); }
-  moveTo(p,clamp(tx,30,FW-30),clamp(ty,30,FH-30),p.speed*0.85,dt);
+  for(i=p.team*NP;i<p.idx;i++){var m=players[i];if(m.role==='gk'||m.isHero) continue;
+    if(hyp(m.tgx-tx,m.tgy-ty)<70) ty+=(ty>=m.tgy?1:-1)*70;}
+  p.tgx=clamp(tx,30,FW-30);p.tgy=clamp(ty,30,FH-30);p.tgs=s;
+}
+function shape(p,dt){
+  p.tgT-=dt;p.runT-=dt;
+  if(p.tgT<=0){p.tgT=p.lag*rnd(0.8,1.25);plan(p);}
+  moveTo(p,p.tgx,p.tgy,p.speed*p.tgs,dt);
 }
 /* ---------- ทีมคู่แข่ง: ห้อง นิสัย กัปตัน ---------- */
 var POOL=[['โอม','Ohm',0],['ภูผา','Phupha',0],['กันต์','Kan',0],['ต้นกล้า','Tonkla',0],['เจมส์','James',0],['ปัน','Pun',0],
@@ -1004,16 +1060,7 @@ function oppOwnerAI(p,dt){
 function oppFieldAI(p,dt){
   var P=G.opp,own=ball.owner,sp=p.speed,tx,ty;
   if(ball.passTo===p&&!own){moveTo(p,ball.x+ball.vx*0.15,ball.y+ball.vy*0.15,sp,dt);return;}
-  if(own&&own.team===1){
-    if(p.role==='fwd'){tx=clamp(own.x-150,70,FW-80);ty=own.y<MIDY?MIDY+85:MIDY-85;}
-    else if(p.role==='mid'&&p.alt){tx=clamp(own.x+45,90,FW-80);ty=MIDY+(MIDY-own.y)*0.55;}
-    else if(p.role==='mid'){tx=clamp(own.x+(own.role==='fwd'?80:-110),90,FW-80);ty=own.y+(own.y<MIDY?140:-140);}
-    else{tx=clamp(own.x+190,FW*0.45,FW-140);ty=MIDY+(own.y-MIDY)*0.4+p.lat*FH*0.16;}
-    var mk=nearestOpp(p);
-    if(mk.d<55) ty+=(p.y>mk.p.y?1:-1)*45;
-    ty+=Math.sin(G.t*0.9+p.idx)*18;
-    moveTo(p,tx,clamp(ty,35,FH-35),sp*0.95,dt);return;
-  }
+  if(own&&own.team===1){shape(p,dt);return;}
   if(!own){
     var bs=hyp(ball.vx,ball.vy),mine=ball.passTo&&ball.passTo.team===1;
     if(!mine&&(p.rank===0||(p.rank===1&&bs>150&&ball.lastTeam===0))){
@@ -1022,15 +1069,14 @@ function oppFieldAI(p,dt){
     }
   }else{
     var dO=dist(p,own);
-    if(p.rank===0||(p.role==='def'&&dO<125)){moveTo(p,ball.x+own.vx*0.22,ball.y+own.vy*0.22,sp,dt);return;}
+    if(p.rank===0||(p.role==='def'&&p.n2&&dO<125)){moveTo(p,ball.x+own.vx*0.22,ball.y+own.vy*0.22,sp,dt);return;}
     if(p.rank===1&&P.pressN>=2&&p.role!=='def'){
       if(own.isHero){tx=own.x+80;ty=own.y+(MIDY-own.y)*0.3;}
       else{tx=hero.x+30;ty=hero.y+(MIDY-hero.y)*0.15;}
       moveTo(p,clamp(tx,30,FW-40),clamp(ty,30,FH-30),sp,dt);return;
     }
-    if(p.role==='def'){moveTo(p,clamp(own.x+115,FW*0.5,FW-95),MIDY+(own.y-MIDY)*0.65+p.lat*55,sp*0.95,dt);return;}
   }
-  fieldAI(p,dt,null,false,!!own);
+  shape(p,dt);
 }
 function oppExtras(dt){
   var P=G.opp,i,j;
@@ -1212,7 +1258,7 @@ function update(dt){
     if(p.role==='gk'||p.isHero||p.stun>0) continue;
     var d=dist(p,ball);if(d<cd[p.team]){cd[p.team]=d;ch[p.team]=p;}
   }
-  oppExtras(dt);mateExtras(dt);
+  oppExtras(dt);mateExtras(dt);teamPlan(0);teamPlan(1);
   for(i=0;i<players.length;i++){
     p=players[i];
     if(p.bumpCd>0) p.bumpCd-=dt;
