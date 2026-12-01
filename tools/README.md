@@ -31,6 +31,7 @@ Each prints an object of results. The named checks (for example `boughtBlue`, `s
 node balance-sim.js ../index.html 8 1      # strong bot, 8 matches per class
 node balance-sim.js ../index.html 8 0.6    # weaker bot standing in for a child
 node balance-sim.js ../index.html 8 1 1 6  # 6-a-side on the larger pitch (5th argument 0 turns player switching off)
+node balance-sim.js ../index.html 8 0.6 1 4 '{"up":{"spd":5,"stam":5,"shot":5,"tkl":5,"pow":5}}'  # with a save, here full training
 ```
 
 Prints goals for, goals against and wins for each of the 13 classes. The bot uses the default team with no training, sprints and uses special shots, but never dodges or switches player. Matches are 90 seconds. Results vary a lot between runs at low match counts.

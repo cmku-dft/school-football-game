@@ -13,14 +13,21 @@ const g=window.__game,G=g.G,W=1024,H=704,U=Math.min(W,H)/700,S=g.save;
 const out={team:S.team.slice(),mates:[g.players[1].nm[1]+'/'+g.players[1].sp,g.players[2].nm[1]+'/'+g.players[2].sp]};
 // coin shop: buy zigzag (index 1), smash refused after spending, upgrade shot
 G.state='shop';G.shopTab=1;
-const top=78*U,gp=10*U,rh=(H-top-14*U)/2,w4=(W-28*U-gp*4)/5,w3=(W-28*U-gp*3)/4;
-const spT=i=>[14*U+i*(w4+gp)+w4/2,top+26*U+(rh-36*U)/2],upT=i=>[14*U+(i+1)*(w3+gp)+w3/2,top+rh+26*U+(rh-36*U)/2];
+const top=70*U,gp=10*U,rh=(H-top-8*U)/3,w4=(W-28*U-gp*4)/5,w3=(W-28*U-gp*2)/3,th0=rh-30*U;
+const spT=i=>[14*U+i*(w4+gp)+w4/2,top+24*U+th0/2],upT=i=>[14*U+i*(w4+gp)+w4/2,top+rh+24*U+th0/2],skT=i=>[14*U+i*(w3+gp)+w3/2,top+rh*2+24*U+th0/2];
 g.tap(...spT(1));out.zigzag=S.spEq==='zigzag'&&S.coins===250;
 g.tap(...upT(2));out.shotUp=S.up.shot===1&&S.coins===170;
 g.tap(...spT(3));out.smashRefused=!S.spOwn.smash&&S.coins===170;
 g.tap(...spT(0));out.backToDefault=S.spEq==='def';
-g.tap(...upT(-1));out.lobBought=S.sk.lob===1&&S.coins===50;
+g.tap(...skT(0));out.lobBought=S.sk.lob===1&&S.coins===50;
+g.tap(...skT(2));out.sturdyRefused=!S.sk.sturdy&&S.coins===50;
 g.tap(...spT(4));out.meteorRefused=!S.spOwn.meteor&&S.coins===50;
+// five training levels, 80/160/260/380/520, and the two new trainings
+S.coins=5000;S.up.spd=0;for(let i=0;i<7;i++)g.tap(...upT(0));out.fiveLevels=S.up.spd===5&&S.coins===5000-1400;
+out.speedAtMax=Math.abs(g.players[3].speed-168*1.16)<0.01;
+g.tap(...upT(3));g.tap(...upT(4));out.newTrainings=S.up.tkl===1&&S.up.pow===1&&S.coins===3600-160;
+g.tap(...skT(1));g.tap(...skT(2));out.newSkills=S.sk.qdodge===1&&S.sk.sturdy===1&&S.coins===3440-450;
+S.up.spd=0;S.up.tkl=0;S.up.pow=0;S.sk.qdodge=0;S.sk.sturdy=0;g.tap(...upT(1));S.up.stam=0;
 // team screen: select slot 1 (mid) then tap 'big' (tile 0); then locked tile (index 4 = c2) ignored
 G.state='team';
 const n=4,sg=12*U,sw=Math.min(176*U,(W-28*U-sg*3)/4),sh=Math.min(150*U,H*0.2),x0=W/2-(n*sw+sg*3)/2;

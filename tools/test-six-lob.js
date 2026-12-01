@@ -39,9 +39,9 @@ const lane=(fire)=>{
   g.ball.owner=h;h.hold=1;h.x=g.FW-330;h.y=g.MIDY;h.fx=1;h.fy=0;
   for(const p of g.players) if(p.team===1&&p.role!=='gk'){p.x=200;p.y=60;}
   d.x=h.x+70;d.y=g.MIDY;
-  fire(h);let maxZ=0,blocked=false;
-  for(let i=0;i<150&&G.state==='play';i++){d.x=h.x+70;d.y=g.MIDY;d.vx=d.vy=0;g.update(1/60);maxZ=Math.max(maxZ,g.ball.z);if(g.ball.owner&&g.ball.owner.team===1&&g.ball.owner.role!=='gk')blocked=true;}
-  return {maxZ:Math.round(maxZ),blocked,reachedGoalArea:g.ball.x>g.FW-140||G.state==='goal',goal:G.score[0]};
+  fire(h);let maxZ=0,blocked=false,maxX=0;
+  for(let i=0;i<150&&G.state==='play';i++){d.x=h.x+70;d.y=g.MIDY;d.vx=d.vy=0;g.update(1/60);maxZ=Math.max(maxZ,g.ball.z);maxX=Math.max(maxX,g.ball.x);if(g.ball.owner&&g.ball.owner.team===1&&g.ball.owner.role!=='gk')blocked=true;}
+  return {maxZ:Math.round(maxZ),blocked,reachedGoalArea:maxX>g.FW-140||G.state==='goal',goal:G.score[0]};
 };
 out.lob=lane(h=>{g.pressLob();out.lobFlag=!!g.ball.lob&&g.ball.owner===null;});
 out.lobOk=out.lobFlag&&out.lob.maxZ>30&&!out.lob.blocked&&out.lob.reachedGoalArea;

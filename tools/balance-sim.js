@@ -5,7 +5,7 @@ const N=+(process.argv[3]||6), skill=+(process.argv[4]||1);const sw=process.argv
 const js=html.match(/<script>([\s\S]*)<\/script>/)[1];
 const P=new Proxy(function(){}, {get:(t,k)=>k==='width'?30:(k==='height'?30:P),apply:()=>P,set:()=>true});
 const mk=()=>({width:30,height:30,getContext:()=>P,addEventListener(){},setAttribute(){},getBoundingClientRect:()=>({width:1024,height:704})});
-const store={kickers_lang:'en'};
+const store={kickers_lang:'en',kickers_save:process.argv[7]||''};
 global.localStorage={getItem:k=>store[k],setItem:(k,v)=>{store[k]=v;}};
 global.window={innerWidth:1024,innerHeight:704,devicePixelRatio:1,addEventListener(){},localStorage};
 global.document={getElementById:mk,createElement:mk,addEventListener(){},documentElement:{}};
