@@ -21,6 +21,7 @@ npm test
 | `test-stars-shop.js` | Buying and equipping with stars, refusal when short, match select, locked matches, match stats saved |
 | `test-team-coins.js` | Coin shop (specials, chip skill, training levels), team selection, every special shot, a recruited captain's move |
 | `test-music.js` | Music data is well formed, the scheduler runs against a stub AudioContext, each tune loops, the tune follows the match, pause and Off are silent. It cannot tell you how the music sounds |
+| `test-cup.js` | Cup lock, league table and simulated results, draw without golden goal, final with golden goal, prizes, trophies, a new cup, and that every new captain move fires |
 | `test-six-lob.js` | The 4/6-a-side button on the title screen, a full 6-a-side match, the chip shot and Meteor clearing a defender in the lane, Smash throwing a defender aside |
 
 Each prints an object of results. The named checks (for example `boughtBlue`, `switched`, `zigzag`) should be `true`. The per-shot detail fields (`curve`, `fire`, `zig`, `smash`, `decoys`) describe which kind of shot was fired, so `false` is normal there. They run the game logic against a stub canvas, so they do not catch drawing errors. The tap tests recompute button positions with the same formulas as the game: if a screen layout changes, update the formulas in the test too.
@@ -31,6 +32,7 @@ Each prints an object of results. The named checks (for example `boughtBlue`, `s
 node balance-sim.js ../index.html 8 1      # strong bot, 8 matches per class
 node balance-sim.js ../index.html 8 0.6    # weaker bot standing in for a child
 node balance-sim.js ../index.html 8 1 1 6  # 6-a-side on the larger pitch (5th argument 0 turns player switching off)
+node balance-sim.js ../index.html 8 0.6 1 4 '<save-json>' cup   # the five cup schools, then a final against the strongest
 node balance-sim.js ../index.html 8 0.6 1 4 '{"up":{"spd":5,"stam":5,"shot":5,"tkl":5,"pow":5}}'  # with a save, here full training
 ```
 
@@ -41,7 +43,7 @@ Targets used so far: the weak bot wins most of grade 4, about half of grade 5 an
 ## Render to PNG
 
 ```
-node render.js ../index.html <lang> <width> <height> <out-prefix> <char> <mode> <stage> '<save-json>' <env> <team-size>
+node render.js ../index.html <lang> <width> <height> <out-prefix> <char> <mode> <stage> '<save-json>' <env> <team-size> [cup-school 0-4] [f]
 node render.js ../index.html th 1024 704 out/a wen touch 6 '{"front":8}' rain
 ```
 

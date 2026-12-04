@@ -77,11 +77,11 @@ The language button in the top-right corner of the title screen switches between
 - **Recruit captains.** Earn all three stars against a class and its captain joins your squad. On the Team screen you choose who plays defender and midfielder. Recruited captains keep their move: as teammates they use it on their own, and when you control one, shooters (Rocket, Banana) fire it with a full special meter while the others give a passive bonus (faster sprint, quicker dodge, knocking rivals over while sprinting).
 - **Coins.** Every match pays coins for goals, passes, tackles, dodges and winning. Coins can be earned again and again, unlike stars.
 - **Special shots.** Coins buy Zigzag, Split, Smash and Meteor shots; one is in use at a time in place of the default Fire or Curve shot. Smash throws outfield rivals aside; Meteor flies over everyone and drops in.
+- **Inter-School Cup.** Opens after winning the school season (the last tile in Matches). Six schools including ours play a round robin of five matches (win 3, draw 1, loss 0; no golden goal in the league), with a table after every match and the other fixtures simulated from each school's strength. The top two play a final (golden goal if level). The five rival schools are invented; each has its own shirt, pitch or weather, style and a captain with a new move (Shadow Split, Wind Warp, Zigzag Bolt, Ground Stomp, Comet Shot). Prizes: coins by final position, two trophies, the Galaxy ball for winning and a purple headband for reaching the final. Each cup that is not won makes the next one slightly easier.
 - **Training.** Five coin-bought trainings for the main player (speed, stamina, shot power, tackling, special power), five levels each at 80/160/260/380/520 coins; levels 4 and 5 give half the gain of the first three. Two more buy-once skills: Quick dodge and Sturdy.
 - **Chip shot.** A coin-bought skill that is always available: the Lob button (C on a keyboard) chips the ball over rivals.
 - **Music.** Five looping tunes synthesized with Web Audio (no audio files): a menu theme, one per grade, and one for the final under the lights. The ♪ button on the title screen cycles by-match / tune 1–5 / off. Golden goal speeds the tune up.
 - **Team size.** The button left of Kick off switches between 4-a-side and 6-a-side. 6-a-side uses a larger pitch (1160×680 instead of 1000×600) and four team slots.
-- **Training.** Coins raise your main player's speed, stamina and shot power, three levels each.
 
 ## Technical notes
 
