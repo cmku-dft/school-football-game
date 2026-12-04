@@ -12,7 +12,7 @@ new Function('window','document','localStorage',js)(window,document,localStorage
 const g=window.__game,G=g.G,W=1024,H=704,U=Math.min(W,H)/700;
 const out={walletStart:g.wallet(),stage:G.stage};
 // shop: buy blue band (row 1, col 2), then try gold ball (row 0, col 4) without enough stars
-const top=74*U,rh=(H-top-10*U)/4,w=(W-28*U-40*U)/5;
+const top=74*U,rh=(H-top-10*U)/4,w=(W-28*U-50*U)/6;
 const tile=(c,n)=>[14*U+n*(w+10*U)+w/2, top+c*rh+24*U+(rh-32*U)/2];
 G.state='shop';g.tap(...tile(1,2));
 out.boughtBlue=!!g.save.owned.band_blue&&g.save.eq.band==='blue';out.walletAfter=g.wallet();

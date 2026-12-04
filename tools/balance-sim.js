@@ -12,11 +12,13 @@ global.document={getElementById:mk,createElement:mk,addEventListener(){},documen
 global.performance={now:()=>0};global.requestAnimationFrame=()=>{};
 new Function('window','document','localStorage',js)(window,document,localStorage);
 const g=window.__game,G=g.G;g.opt.sw=false;if(process.argv[6]==='6') g.setSize(6);
-const rows=[];
-for(let st=0;st<13;st++){
+const rows=[],CUP=process.argv[8]==='cup';
+// with 'cup' as the 7th argument: rows 1-5 are the league matches against the five schools, row 6 is a final against the strongest
+for(let st=0;st<(CUP?6:13);st++){
   let gf=0,ga=0,w=0,d=0;
   for(let m=0;m<N;m++){
-    g.setStage(st,0);G.state='title';G.len=90;g.start();G.introT=2;g.start();
+    if(CUP){G.len=90;g.cup.play(Math.min(st,4),st===5);G.introT=2;g.start();}
+    else{g.setStage(st,0);G.state='title';G.len=90;g.start();G.introT=2;g.start();}
     let react=0,tx=0,ty=0;
     for(let i=0;i<60*400&&G.state!=='end';i++){
       const h=g.hero,b=g.ball;
@@ -36,8 +38,8 @@ for(let st=0;st<13;st++){
       g.update(1/60);
       if(!isFinite(b.x+b.y+h.x+h.y)) throw new Error('NaN stage '+st);
     }
-    gf+=G.score[0];ga+=G.score[1];if(G.score[0]>G.score[1])w++;
+    gf+=G.score[0];ga+=G.score[1];if(G.score[0]>G.score[1])w++;else if(G.score[0]===G.score[1])d++;
   }
-  rows.push(`${String(st+1).padStart(2)} ${G.opp.style.padEnd(5)} for ${(gf/N).toFixed(1)} against ${(ga/N).toFixed(1)} wins ${w}/${N}`);
+  rows.push(`${String(st+1).padStart(2)} ${G.opp.style.padEnd(5)} for ${(gf/N).toFixed(1)} against ${(ga/N).toFixed(1)} wins ${w}/${N}`+(CUP?` draws ${d}`:''));
 }
 console.log(rows.join('\n'));

@@ -3,7 +3,7 @@
   "private": true,
   "description": "Offline render, balance simulation and functional tests for index.html",
   "scripts": {
-    "test": "node test-moves.js && node test-stars-shop.js && node test-team-coins.js && node test-six-lob.js && node test-music.js",
+    "test": "node test-moves.js && node test-stars-shop.js && node test-team-coins.js && node test-six-lob.js && node test-music.js && node test-cup.js",
     "sim": "node balance-sim.js ../index.html 6 1 && node balance-sim.js ../index.html 6 0.6"
   },
   "dependencies": {

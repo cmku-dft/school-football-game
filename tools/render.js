@@ -19,10 +19,10 @@ const g=window.__game,G=g.G;if(process.argv[12]==='6') g.setSize(6);
 const snap=n=>{g.draw();fs.writeFileSync(out+'-'+n+'.png',main.toBuffer('image/png'));};
 let t0=Date.now(),drawMs=0,draws=0;
 if(process.argv[8]) g.setMode(process.argv[8]);snap('title');
-for(const st of ['stages','shop','trophy','team']){G.state=st;snap(st);}G.state='shop';G.shopTab=1;snap('coins');G.shopTab=0;G.state='title';
-g.start();
+for(const st of ['stages','shop','trophy','team']){G.state=st;snap(st);}G.state='shop';G.shopTab=1;snap('coins');G.shopTab=0;G.state='cup';snap('cup');G.state='title';
+if(process.argv[13]!==undefined) g.cup.play(+process.argv[13],process.argv[14]==='f'); else g.start();
 for(let i=0;i<40;i++)g.update(1/60);
-snap('intro');if(process.argv[11]) g.setEnv(process.argv[11]);G.introT=2;g.start();
+snap('intro');if(process.argv[11]&&process.argv[11]!=='-') g.setEnv(process.argv[11]);G.introT=2;g.start();
 let shots={play:false,goal:false,end:false,charge:false},frames=0,errs=0;
 for(let i=0;i<60*400;i++){
   frames++;
